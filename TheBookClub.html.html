@@ -1,0 +1,952 @@
+
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TheBookClub - Irakurleen komunitatea</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #F7F1E9;
+    color: #51463F;
+    font-family: Georgia, serif;
+}
+
+header {
+    background: #EBD8D2;
+    padding: 18px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 25px;
+    font-weight: bold;
+    color: #69534B;
+}
+
+.logo-icon {
+    background: #75866D;
+    color: white;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+}
+
+nav button {
+    background: transparent;
+    border: none;
+    padding: 12px;
+    color: #65544C;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+nav button:hover,
+nav button.activo {
+    color: #A36F70;
+    border-bottom: 2px solid #A36F70;
+}
+
+.registro {
+    background: #75866D;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 5%;
+}
+
+.seccion {
+    display: none;
+    animation: aparecer .4s;
+}
+
+.seccion.activa {
+    display: block;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1, h2, h3 {
+    color: #80665B;
+}
+
+h1 {
+    font-size: 42px;
+}
+
+h2 {
+    font-size: 29px;
+}
+
+.subtitulo {
+    color: #A47D76;
+    letter-spacing: 3px;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.portada-inicio {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+    background: #F0E4D9;
+    border-radius: 18px;
+    padding: 35px;
+}
+
+.portada-inicio h1 {
+    font-size: 52px;
+}
+
+.portada-inicio img {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.boton {
+    display: inline-block;
+    background: #75866D;
+    color: white;
+    text-decoration: none;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 25px;
+    margin-top: 12px;
+    cursor: pointer;
+    font-family: Georgia, serif;
+}
+
+.bloque {
+    background: #FFFCF7;
+    padding: 25px;
+    margin-top: 28px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px #78675C12;
+}
+
+.comentario {
+    background: #F3E7E2;
+    padding: 16px;
+    border-radius: 12px;
+    margin: 12px 0;
+}
+
+.comentario strong {
+    color: #92716A;
+}
+
+.destacado {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 25px;
+    align-items: center;
+}
+
+.autora {
+    text-align: center;
+}
+
+.autora img {
+    width: 150px;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 90px 90px 12px 12px;
+}
+
+.portada-libro {
+    width: 140px;
+    min-height: 205px;
+    background: linear-gradient(140deg, #536B60, #C59A86);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    text-align: center;
+    padding: 15px;
+    box-shadow: 4px 5px 10px #0002;
+    font-family: Georgia, serif;
+}
+
+.portada-libro strong {
+    font-size: 21px;
+}
+
+.politica {
+    background: #E9EEE5;
+    padding: 22px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+input, textarea, select {
+    padding: 11px;
+    border: 1px solid #D9C9BD;
+    border-radius: 8px;
+    background: #FFFCF8;
+    font-family: Arial, sans-serif;
+    max-width: 100%;
+}
+
+input[type="text"], input[type="number"], input[type="email"],
+input[type="password"], textarea {
+    width: 100%;
+}
+
+.pregunta {
+    margin: 25px 0;
+    border-bottom: 1px solid #E8DED5;
+    padding-bottom: 20px;
+}
+
+.pregunta label {
+    display: block;
+    margin: 10px 0;
+}
+
+.estrellas {
+    display: flex;
+    gap: 7px;
+    font-size: 35px;
+    color: #B9AA96;
+}
+
+.estrella {
+    cursor: pointer;
+}
+
+.estrella.seleccionada {
+    color: #E2B52B;
+}
+
+.opciones label {
+    display: block;
+    padding: 5px;
+}
+
+.opciones input {
+    accent-color: #75866D;
+}
+
+.aviso {
+    font-size: 12px;
+    color: #8A7B70;
+}
+
+.tarjeta-foro {
+    background: #F3E8E2;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 12px;
+}
+
+.usuario {
+    color: #75866D;
+    font-weight: bold;
+}
+
+.etiqueta {
+    background: #DCE4D7;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+}
+
+.piramide {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 25px auto 45px;
+}
+
+.puesto {
+    text-align: center;
+    padding: 15px 8px;
+    margin: 3px;
+    border-radius: 7px;
+    border: 1px solid #D9C7B9;
+}
+
+.puesto strong {
+    display: block;
+    font-size: 15px;
+}
+
+.puesto small {
+    display: block;
+    margin-top: 5px;
+}
+
+.uno {
+    width: 35%;
+    background: #A8B69E;
+}
+
+.dos {
+    width: 50%;
+    background: #E8D0C8;
+}
+
+.tres {
+    width: 65%;
+    background: #EEDFD0;
+}
+
+.cuatro {
+    width: 80%;
+    background: #E4E7DA;
+}
+
+.cinco {
+    width: 95%;
+    background: #E9D9C8;
+}
+
+.categoria {
+    background: #FFFCF7;
+    padding: 20px;
+    margin: 25px 0;
+    border-radius: 15px;
+}
+
+.escritor {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 25px;
+    background: #E9EDE5;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.iniciales {
+    background: #C6B3A7;
+    color: white;
+    font-size: 55px;
+    display: grid;
+    place-items: center;
+    min-height: 200px;
+    border-radius: 100px 100px 12px 12px;
+}
+
+.articulos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.articulo {
+    background: #FFFCF7;
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid #E8DED5;
+}
+
+.articulo img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.articulo h3 {
+    font-size: 22px;
+}
+
+footer {
+    background: #75866D;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 45px;
+}
+
+footer h2 {
+    color: white;
+}
+
+@media(max-width:750px) {
+    .portada-inicio,
+    .destacado,
+    .escritor {
+        grid-template-columns: 1fr;
+    }
+
+    .articulos {
+        grid-template-columns: 1fr;
+    }
+
+    .portada-inicio h1 {
+        font-size: 38px;
+    }
+
+    header {
+        justify-content: center;
+    }
+
+    .uno { width: 55%; }
+    .dos { width: 67%; }
+    .tres { width: 79%; }
+    .cuatro { width: 90%; }
+    .cinco { width: 100%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        <div class="logo-icon">TB</div>
+        <div>TheBookClub</div>
+    </div>
+
+    <nav>
+        <button class="activo" onclick="abrirSeccion('hasiera',this)">Hasiera</button>
+        <button onclick="abrirSeccion('testa',this)">Test-a</button>
+        <button onclick="abrirSeccion('foroa',this)">Foroa</button>
+        <button onclick="abrirSeccion('ranking',this)">Ranking-a</button>
+        <button onclick="abrirSeccion('idazleak',this)">Idazle berriak</button>
+        <button onclick="abrirSeccion('blog',this)">Liburuen informazioa</button>
+    </nav>
+
+    <button class="registro" onclick="abrirSeccion('erregistroa',null)">
+        Nire kontua
+    </button>
+
+</header>
+
+<main>
+
+<!-- HASIERA -->
+
+<section id="hasiera" class="seccion aktiva">
+
+    <div class="portada-inicio">
+        <div>
+            <p class="subtitulo">ONGI ETORRI THEBOOKCLUB-ERA</p>
+            <h1>Liburu bakoitzak mundu berri bat irekitzen du.</h1>
+            <p>Irakurri, deskubritu eta partekatu zure istorio gogokoenak beste irakurleekin.</p>
+            <button class="boton" onclick="ireki('testa')">
+                Aurkitu zure hurrengo liburua →
+            </button>
+        </div>
+
+        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1000&q=85" alt="Liburuak eta irakurketa">
+    </div>
+
+    <div class="bloque">
+        <p class="subtitulo">IRAKURLEEN ARTEAN</p>
+        <h2>Gehien Komentatua</h2>
+
+        <h3>La hora antes del alba — Isabel Allende</h3>
+
+        <div class="destacado">
+            <div class="portada-libro">
+                <small>ISABEL ALLENDE</small>
+                <strong>La hora antes del alba</strong>
+                <small>LIBURUAREN HAUTAKETA</small>
+            </div>
+
+            <div>
+                <div class="comentario">
+                    "Istorio honi buruz hitz egiteko gogoa daukat. Pertsonaiek asko pentsarazi didate."
+                    <br><strong>— Ane, irakurlea</strong>
+                </div>
+
+                <div class="comentario">
+                    "Nire hurrengo irakurketa-kluberako aukeratuko nuke."
+                    <br><strong>— June, irakurlea</strong>
+                </div>
+
+                <div class="comentario">
+                    "Liburuen inguruko eztabaida onak sortzen ditu."
+                    <br><strong>— Maialen, irakurlea</strong>
+                </div>
+            </div>
+        </div>
+        <p class="aviso">Elkarrizketa hauek webgunearen adibide fikziozkoak dira.</p>
+    </div>
+
+    <div class="bloque">
+        <h2>Gaurko idazlea: Inma Rubiales</h2>
+
+        <div class="destacado">
+            <div class="autora">
+                <div class="iniciales">IR</div>
+                <h3>Inma Rubiales</h3>
+            </div>
+
+            <div>
+                <p>Idazle gaztea, gazte-literaturako eta erromantze-generoko lanengatik ezaguna.</p>
+                <p><strong>Liburua:</strong> El arte de ser nosotros</p>
+                <p><strong>Generoa:</strong> Romance / Erromantzea</p>
+                <a href="https://inmarubiales.com/" target="_blank">Idazlearen webgunea</a>
+                <p class="aviso">Egilearen benetako argazkia gehitzeko, erabili baimendutako argazki bat.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="politika">
+        <h2>Segurtasun-politika</h2>
+        <p>TheBookClub-en errespetua eta elkarbizitza zaintzen ditugu.</p>
+        <ul>
+            <li>Ez dira irainak edo mehatxuak onartuko.</li>
+            <li>Ez da jazarpenik edo diskriminaziorik onartuko.</li>
+            <li>Beste erabiltzaileen pribatutasuna errespetatu behar da.</li>
+            <li>Eztabaidatu liburuak eta ideiak, ez erasotu pertsonak.</li>
+        </ul>
+    </div>
+
+</section>
+
+<!-- TEST-A -->
+
+<section id="testa" class="seccion">
+
+    <p class="subtitulo">ZURE GUSTUAK EZAGUTU</p>
+    <h1>Test-a literarioa</h1>
+    <p>Erantzun galderei zure hurrengo irakurketa aukeratzen laguntzeko.</p>
+
+    <div class="bloque">
+
+        <form id="formulario">
+
+            <div class="pregunta">
+                <label>1. Zein izan zen zure azken irakurketa? / ¿Cuál fue tu última lectura?</label>
+                <input type="text" placeholder="Idatzi liburuaren izena / Escribe el título">
+            </div>
+
+            <div class="pregunta">
+                <label>2. Zenbat izar emango zenizkioke? / ¿Cuántas estrellas le darías?</label>
+
+                <div class="estrellas" id="estrellas">
+                    <span class="estrella" data-valor="1">★</span>
+                    <span class="estrella" data-valor="2">★</span>
+                    <span class="estrella" data-valor="3">★</span>
+                    <span class="estrella" data-valor="4">★</span>
+                    <span class="estrella" data-valor="5">★</span>
+                </div>
+                <p id="valorEstrellas">0 / 5</p>
+                <p class="aviso">Klik bakarra izar osoa aukeratzeko; klik bikoitza izar erdia aukeratzeko.</p>
+            </div>
+
+            <div class="pregunta">
+                <label>3. Zein genero nahi duzu orain irakurri? / ¿Qué género quieres leer ahora?</label>
+                <div class="opciones">
+                    <label><input type="radio" name="generoa" value="Romance"> Romantzea / Romance</label>
+                    <label><input type="radio" name="generoa" value="Fantasia"> Fantasia / Fantasía</label>
+                    <label><input type="radio" name="generoa" value="Ciencia ficción"> Zientzia-fikzioa / Ciencia ficción</label>
+                    <label><input type="radio" name="generoa" value="Terror"> Beldurrezkoa / Terror</label>
+                    <label><input type="radio" name="generoa" value="Misterio"> Misterioa / Misterio</label>
+                    <label><input type="radio" name="generoa" value="Thriller"> Thrillerra / Thriller</label>
+                    <label><input type="radio" name="generoa" value="Ficción histórica"> Eleberri historikoa / Ficción histórica</label>
+                    <label><input type="radio" name="generoa" value="Ficción contemporánea"> Fikzio garaikidea / Ficción contemporánea</label>
+                    <label><input type="radio" name="generoa" value="Aventuras"> Abenturazkoa / Aventuras</label>
+                </div>
+            </div>
+
+            <div class="pregunta">
+                <label>4. Liburu luzea ala laburra nahi duzu? / ¿Quieres un libro largo o corto?</label>
+                <div class="opciones">
+                    <label><input type="radio" name="luzera"> Luzea / Largo</label>
+                    <label><input type="radio" name="luzera"> Laburra / Corto</label>
+                    <label><input type="radio" name="luzera"> Ez oso luzea, ez oso laburra / Ni muy largo ni muy corto</label>
+                </div>
+            </div>
+
+            <div class="pregunta">
+                <label>5. Zenbat urte dituzu? / ¿Cuántos años tienes?</label>
+                <input type="number" min="1" max="120" placeholder="Zure adina / Tu edad">
+            </div>
+
+            <div class="pregunta">
+                <label>6. Zein hizkuntzatan irakurri nahi duzu? / ¿En qué idioma quieres leer?</label>
+                <div class="opciones">
+                    <label><input type="radio" name="hizkuntza"> Euskaraz / En euskera</label>
+                    <label><input type="radio" name="hizkuntza"> Gaztelaniaz / En castellano</label>
+                    <label><input type="radio" name="hizkuntza"> Ingelesez / En inglés</label>
+                    <label><input type="radio" name="hizkuntza"> Berdin zait / Me da igual</label>
+                </div>
+            </div>
+
+            <div class="pregunta">
+                <label>7. Zer klixe mota nahi duzu? / ¿Qué cliché quieres?</label>
+                <textarea rows="4" placeholder="Idatzi zure gustuak / Escribe tus preferencias"></textarea>
+            </div>
+
+            <button class="boton" type="button" onclick="gomendioa()">Amaitu / Finalizar</button>
+
+            <p id="emaitza"></p>
+
+        </form>
+    </div>
+</section>
+
+<!-- FOROA -->
+
+<section id="foroa" class="seccion">
+
+    <p class="subtitulo">IRAKURLEEN KOMUNITATEA</p>
+    <h1>Irakurleen Foroa</h1>
+    <p>Liburuei buruz hitz egiteko eta gomendioak partekatzeko gunea.</p>
+
+    <div class="tarjeta-foro">
+        <span class="usuario">♡ Ane_irakurlea</span>
+        <span class="etiketa">Romance</span>
+        <h3>Inma Rubialesen zein liburu gomendatzen duzue?</h3>
+        <p>El arte de ser nosotros irakurtzen hasi naiz. Beste libururen bat gomendatzen didazue?</p>
+        <strong>♡ 12 atsegin · 4 erantzun</strong>
+    </div>
+
+    <div class="tarjeta-foro">
+        <span class="usuario">♡ June.books</span>
+        <span class="etiketa">Fantasia</span>
+        <h3>Fantasiazko liburu baten bila nabil!</h3>
+        <p>Mundu magikoak eta pertsonaia indartsuak dituen libururen bat behar dut. Zer gomendatzen didazue?</p>
+        <strong>♡ 18 atsegin · 6 erantzun</strong>
+    </div>
+
+    <div class="tarjeta-foro">
+        <span class="usuario">♡ Maialen23</span>
+        <span class="etiketa">Thriller</span>
+        <h3>Azken irakurketak harrituta utzi nau.</h3>
+        <p>Sekulako amaiera duen liburu bat irakurri berri dut. Spoilerrik gabe hitz egin nahi dut!</p>
+        <strong>♡ 9 atsegin · 3 erantzun</strong>
+    </div>
+
+    <div class="tarjeta-foro">
+        <span class="usuario">♡ LiburuZalea</span>
+        <span class="etiketa">Narratiba</span>
+        <h3>Zein izan da aurten zuen libururik gogokoena?</h3>
+        <p>Niretzat pertsonaien garapena oso garrantzitsua da. Zuen gomendioak irakurtzeko irrikaz nago.</p>
+        <strong>♡ 21 atsegin · 8 erantzun</strong>
+    </div>
+
+    <p class="aviso">Mezu hauek adibideak dira. Benetako foro eta erregistroa sortzeko zerbitzari bat behar da.</p>
+
+</section>
+
+<!-- RANKING -->
+
+<section id="ranking" class="seccion">
+
+    <p class="subtitulo">IRAKURLEEN AUKERAK</p>
+    <h1>Hilabeteko Ranking-a</h1>
+    <p>Genero bakoitzeko bost liburu. Lehen postua piramidearen puntan dago.</p>
+
+    <div class="categoria">
+        <h2>♡ Romance</h2>
+        <div class="piramide">
+            <div class="puesto uno"><b>1. POSTUA</b><strong>Legacy</strong><small>Rebecca Yarros</small></div>
+            <div class="puesto dos"><b>2. POSTUA</b><strong>Mensajes en tazas de café</strong><small>Maria Martínez</small></div>
+            <div class="puesto tres"><b>3. POSTUA</b><strong>Amor, nieve y chocolate</strong><small>Julie Caplin</small></div>
+            <div class="puesto cuatro"><b>4. POSTUA</b><strong>Tierra de fantasmas</strong><small>E. L. James</small></div>
+            <div class="puesto cinco"><b>5. POSTUA</b><strong>Un Baile en Versalles</strong><small>Danielle Steel</small></div>
+        </div>
+    </div>
+
+    <div class="categoria">
+        <h2>✿ Narrativa y Ficción Contemporánea</h2>
+        <div class="piramide">
+            <div class="puesto uno"><b>1. POSTUA</b><strong>La hora antes del alba</strong><small>Isabel Allende</small></div>
+            <div class="puesto dos"><b>2. POSTUA</b><strong>El viaje</strong><small>Eloy Moreno</small></div>
+            <div class="puesto tres"><b>3. POSTUA</b><strong>La península de las casas vacías</strong><small>David Uclés</small></div>
+            <div class="puesto cuatro"><b>4. POSTUA</b><strong>Comerás flores</strong><small>Lucía Solla Sobral</small></div>
+            <div class="puesto cinco"><b>5. POSTUA</b><strong>La biblioteca de medianoche</strong><small>Matt Haig</small></div>
+        </div>
+    </div>
+
+    <div class="categoria">
+        <h2>⚡ Thriller</h2>
+        <div class="piramide">
+            <div class="puesto uno"><b>1. POSTUA</b><strong>Mentira</strong><small>Juan Gómez-Jurado</small></div>
+            <div class="puesto dos"><b>2. POSTUA</b><strong>Espinas en el aire</strong><small>Javier Castillo</small></div>
+            <div class="puesto tres"><b>3. POSTUA</b><strong>Sin piedad</strong><small>Jo Nesbø</small></div>
+            <div class="puesto cuatro"><b>4. POSTUA</b><strong>La trama francesa</strong><small>John Grisham</small></div>
+            <div class="puesto cinco"><b>5. POSTUA</b><strong>El divorcio</strong><small>Freida McFadden</small></div>
+        </div>
+    </div>
+
+    <div class="categoria">
+        <h2>✧ Fantasia</h2>
+        <div class="piramide">
+            <div class="puesto uno"><b>1. POSTUA</b><strong>Una corte de armonía rota (ACOTAR 6)</strong><small>Sarah J. Maas</small></div>
+            <div class="puesto dos"><b>2. POSTUA</b><strong>El imperio del amanecer</strong><small>Jay Kristoff</small></div>
+            <div class="puesto tres"><b>3. POSTUA</b><strong>El día de la trilla</strong><small>Rebecca Yarros</small></div>
+            <div class="puesto cuatro"><b>4. POSTUA</b><strong>Eterna</strong><small>Alix E. Harrow</small></div>
+            <div class="puesto cinco"><b>5. POSTUA</b><strong>Una conspiración de monstruos encantadores</strong><small>Holly Black</small></div>
+        </div>
+    </div>
+
+    <div class="categoria">
+        <h2>⌁ Ciencia Ficción</h2>
+        <div class="piramide">
+            <div class="puesto uno"><b>1. POSTUA</b><strong>El Vivo</strong><small>Anna Starobinets</small></div>
+            <div class="puesto dos"><b>2. POSTUA</b><strong>Warhammer: The Horus Heresy</strong><small>Aaron Dembski-Bowden</small></div>
+            <div class="puesto tres"><b>3. POSTUA</b><strong>Skyward Inn</strong><small>Aliya Whiteley</small></div>
+            <div class="puesto cuatro"><b>4. POSTUA</b><strong>Yo que nunca supe de los hombres</strong><small>Jacqueline Harpman</small></div>
+            <div class="puesto cinco"><b>5. POSTUA</b><strong>El Tren de la Medianoche</strong><small>Matt Haig</small></div>
+        </div>
+    </div>
+
+    <div class="categoria">
+        <h2>☾ Terror</h2>
+        <div class="piramide">
+            <div class="puesto uno"><b>1. POSTUA</b><strong>Cosamala</strong><small>Alana S. Portero</small></div>
+            <div class="puesto dos"><b>2. POSTUA</b><strong>La abadía sin ojos</strong><small>Jordi Wild</small></div>
+            <div class="puesto tres"><b>3. POSTUA</b><strong>Lo que no se ve</strong><small>Cristina Fernández Cubas</small></div>
+            <div class="puesto cuatro"><b>4. POSTUA</b><strong>Nuestra parte de noche</strong><small>Mariana Enríquez</small></div>
+            <div class="puesto cinco"><b>5. POSTUA</b><strong>El Ángel del lago Indian</strong><small>Stephen Graham Jones</small></div>
+        </div>
+    </div>
+
+    <p class="aviso">Ranking organizado según tu lista. No representa estadísticas verificadas de ventas o lecturas.</p>
+</section>
+
+<!-- IDAZLE BERRIAK -->
+
+<section id="idazleak" class="seccion">
+
+    <p class="subtitulo">AHOTS BERRIAK</p>
+    <h1>Idazle berriak</h1>
+
+    <div class="escritor">
+        <div class="iniciales">LM</div>
+
+        <div>
+            <h2>Leire Mendizabal</h2>
+            <p><strong>Idazle fikziozkoa · Donostia</strong></p>
+
+            <p>Leire Mendizabal 1998an Donostian jaiotako idazle fikziozkoa da. Txikitatik gustatu izan zaio istorioak idaztea eta pertsonaien emozioak aztertzea.</p>
+
+            <p>Bere liburuetan maitasuna, adiskidetasuna, identitatea eta norberaren burua aurkitzeko beharra lantzen ditu. Bere idazteko estiloa hurbila eta emozionala da.</p>
+
+            <h3>Bere liburuak</h3>
+            <ul>
+                <li><strong>Itsasoko gutunak</strong> — Gazte eleberria.</li>
+                <li><strong>Urruneko argiak</strong> — Fikzio garaikidea.</li>
+                <li><strong>Neguko lorategia</strong> — Drama erromantikoa.</li>
+            </ul>
+
+            <p class="aviso">Idazlea eta liburuak TheBookClub-erako sortutako fikziozko adibideak dira.</p>
+        </div>
+    </div>
+</section>
+
+<!-- BLOGA -->
+
+<section id="blog" class="seccion">
+
+    <p class="subtitulo">GURE TXOKO LITERARIOA</p>
+    <h1>Liburuen informazioa</h1>
+
+    <div class="articulos">
+
+        <article class="articulo">
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=700&q=80" alt="Liburuak">
+            <p class="subtitulo">ROMANCE</p>
+            <h3>El arte de ser nosotros</h3>
+            <p>Inma Rubialesen eleberriak maitasunaren eta norbere burua ezagutzearen inguruan hausnartzeko aukera ematen du. Harremanetan konfiantzak eta komunikazioak duten garrantzia aztertzen dugu artikulu honetan.</p>
+        </article>
+
+        <article class="articulo">
+            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80" alt="Fantasiazko paisaia">
+            <p class="subtitulo">FANTASIA</p>
+            <h3>Una corte de rosas y espinas</h3>
+            <p>Sarah J. Maasen mundu fantastikoak magia, boterea eta erabaki zailak uztartzen ditu. Fantasiazko literaturak irakurlearen irudimena nola pizten duen aztertuko dugu.</p>
+        </article>
+
+        <article class="articulo">
+            <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=700&q=80" alt="Mendiko paisaia">
+            <p class="subtitulo">NARRATIBA</p>
+            <h3>La casa de los espíritus</h3>
+            <p>Isabel Allenderen lanak familia, memoria eta belaunaldien arteko loturak aztertzen ditu. Pertsonaien istorioek gizarte baten oroimena nola eraikitzen duten ikusiko dugu.</p>
+        </article>
+
+        <article class="articulo">
+            <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=700&q=80" alt="Liburutegia">
+            <p class="subtitulo">FIKZIO GARAIKIDEA</p>
+            <h3>La biblioteca de medianoche</h3>
+            <p>Matt Haigen liburuak beste bizitza bat aukeratzeko aukeraz hitz egiten du. Zer gertatuko litzateke gure erabakiak desberdinak izan balira? Aukeren eta damuen inguruko gogoeta.</p>
+        </article>
+
+        <article class="articulo">
+            <img src="https://images.unsplash.com/photo-1474932430478-367dbb6832c1?auto=format&fit=crop&w=700&q=80" alt="Liburu irekia">
+            <p class="subtitulo">GAZTE LITERATURA</p>
+            <h3>Antes de diciembre</h3>
+            <p>Joana Marcúsen istorioak gaztaroa, distantzia eta harremanak lantzen ditu. Maitasunaren eta adiskidetasunaren arteko mugak aztertzeko irakurketa.</p>
+        </article>
+
+        <article class="articulo">
+            <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=700&q=80" alt="Liburu zaharrak">
+            <p class="subtitulo">THRILLER</p>
+            <h3>El paciente</h3>
+            <p>Juan Gómez-Juradoren thrillerrean tentsioa eta misterioak irakurlea harrapatzen dute. Suspensearen sekretuak eta amaiera harrigarriak aztertuko ditugu.</p>
+        </article>
+
+    </div>
+</section>
+
+<!-- ERREGISTROA -->
+
+<section id="erregistroa" class="seccion">
+    <p class="subtitulo">BATU GURE KOMUNITATERA</p>
+    <h1>Sortu zure profila</h1>
+
+    <div class="bloque">
+        <form>
+            <label>Erabiltzaile-izena / Nombre de usuario</label>
+            <input type="text" placeholder="Zure izena" required>
+
+            <br><br>
+
+            <label>Posta elektronikoa / Correo electrónico</label>
+            <input type="email" placeholder="Zure emaila" required>
+
+            <br><br>
+
+            <label>Pasahitza / Contraseña</label>
+            <input type="password" placeholder="Pasahitza" required>
+
+            <br><br>
+
+            <label>Profil-argazkia / Foto de perfil</label>
+            <input type="file" accept="image/*">
+
+            <br><br>
+
+            <button class="boton" type="button" onclick="alert('Erregistro hau diseinu-prototipoa da. Ez ditu datuak gordetzen.')">
+                Erregistratu
+            </button>
+        </form>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <h2>TheBookClub</h2>
+    <p>Liburu bakoitzak mundu berri bat irekitzen du.</p>
+    <p>© 2026 TheBookClub · Irakurleen komunitatea</p>
+</footer>
+
+<script>
+function ireki(id) {
+    const botoia = document.querySelector('nav button[onclick*="' + id + '"]');
+    abrirSeccion(id, botoia);
+}
+
+function abrirSeccion(id, boton) {
+    document.querySelectorAll('.seccion').forEach(function(seccion) {
+        seccion.classList.remove('activa');
+    });
+
+    document.getElementById(id).classList.add('activa');
+
+    document.querySelectorAll('nav button').forEach(function(b) {
+        b.classList.remove('activo');
+    });
+
+    if (boton) {
+        boton.classList.add('activo');
+    }
+
+    window.scrollTo(0, 0);
+}
+
+let puntuacion = 0;
+
+document.querySelectorAll('.estrella').forEach(function(estrella) {
+
+    estrella.addEventListener('click', function() {
+        puntuacion = Number(this.dataset.valor);
+        margotuIzarrak();
+    });
+
+    estrella.addEventListener('dblclick', function() {
+        puntuacion = Number(this.dataset.valor) - 0.5;
+        margotuIzarrak();
+    });
+
+});
+
+function margotuIzarrak() {
+    document.querySelectorAll('.estrella').forEach(function(estrella) {
+        let valor = Number(estrella.dataset.valor);
+        estrella.classList.remove('seleccionada');
+
+        if (puntuacion >= valor) {
+            estrella.classList.add('seleccionada');
+        }
+    });
+
+    document.getElementById('valorEstrellas').textContent =
+        puntuacion + ' / 5';
+}
+
+function gomendioa() {
+    let genero = document.querySelector('input[name="generoa"]:checked');
+
+    if (!genero) {
+        document.getElementById('emaitza').textContent =
+            'Mesedez, aukeratu genero bat. / Por favor, elige un género.';
+        return;
+    }
+
+    let liburuak = {
+        "Romance": "El arte de ser nosotros — Inma Rubiales",
+        "Fantasia": "Una corte de rosas y espinas — Sarah J. Maas",
+        "Ciencia ficción": "Skyward — Brandon Sanderson",
+        "Terror": "Nuestra parte de noche — Mariana Enríquez",
+        "Misterio": "La biblioteca de los muertos — Glenn Cooper",
+        "Thriller": "El paciente — Juan Gómez-Jurado",
+        "Ficción histórica": "La casa de los espíritus — Isabel Allende",
+        "Ficción contemporánea": "La biblioteca de medianoche — Matt Haig",
+        "Aventuras": "La isla del tesoro — Robert Louis Stevenson"
+    };
+
+    document.getElementById('emaitza').innerHTML =
+        '<h3>Zure gomendioa / Tu recomendación:</h3><p>' +
+        liburuak[genero.value] +
+        '</p><p class="aviso">Oinarrizko gomendio automatikoa da, ez IA bidezko gomendioa.</p>';
+}
+</script>
+
+</body>
+</html>
